@@ -1,0 +1,1 @@
+In the top menu you can choose to import metadata and thus create a new metadata entry. When importing from an URL you can use the 'http://mds.edugain.org/' feed and specify the IdP / SP entity ID, for example 'https://login.aaiedu.hr/edugain/saml2/idp/metadata.php'.
