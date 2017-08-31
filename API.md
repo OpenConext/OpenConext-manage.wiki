@@ -148,7 +148,7 @@ The entire updated document is send back in response to the update:
 	}
 }
 ```
-If an invalid request results in errors because of schema validations then a BAD_REQUEST is returned with the validation errors. The invalid request - invalid enum for NameIDFormat -:
+If an invalid request results in errors because of schema validations then a `BAD_REQUEST` is returned with the validation errors. The invalid request - invalid enum for NameIDFormat -:
 
 ```
 curl -H 'Content-Type: application/json' -u sp-portal:secret  -X PUT \ 
