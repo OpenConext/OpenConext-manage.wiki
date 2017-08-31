@@ -79,7 +79,9 @@ And will return the following JSON:
 The Write API is based on a merge principle. You specify the exact path of the values and the actually new values of the fields you want to update.
 The following example adds an IdP to the array of allowedEntities of the specified SP, sets the top-level attribute `allowedall` to `false` and finally updates or adds the metadata field `description:en`. Note that the id of the Metadata you want to update must already be retrieved by a search query:
 ```
-curl -H 'Content-Type: application/json' -u sp-portal:secret \ -X PUT -d '{"id": "bac56ecd-29aa-449f-81ff-109cff1f90c4", "type": "saml20_sp","pathUpdates": { "allowedall": false, "allowedEntities": [{ "name": "https://allow-me" }], "metaDataFields.description:en": "New description" }}' 'http://localhost:8080/mr/api/internal/metadata'
+curl -H 'Content-Type: application/json' -u sp-portal:secret \
+-X PUT -d '{"id": "bac56ecd-29aa-449f-81ff-109cff1f90c4", "type": "saml20_sp","pathUpdates": { "allowedall": false, "allowedEntities": [{ "name": "https://allow-me" }], "metaDataFields.description:en": "New description" }}' \
+'http://localhost:8080/mr/api/internal/metadata'
 ```
 The entire updated document is send back in response to the update:
 ```
