@@ -3,8 +3,7 @@
 MR has three API's:
 
 * Client API for the MR JavaScript GUI application which is secured using federative authentication (using shibboleth)
-* Internal READ API for other applications secured by basic authentication and scopes (using ansible)
-* Internal WRITE API for other applications secured by basic authentication and scopes (using ansible)
+* Internal READ API and internal WRITE API for other applications secured by basic authentication and scopes (using ansible)
 
 ## Client API
 
@@ -17,7 +16,7 @@ The read API is very simple. It has one endpoint and you can specify which field
 ```
 curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"metaDataFields.AssertionConsumerService:0:Location":".*","metaDataFields.coin:policy_enforcement_decision_required":"1","REQUESTED_ATTRIBUTES":["metaDataFields.AssertionConsumerService:0:Location","metaDataFields.coin:policy_enforcement_decision_required"]}'  'http://localhost:3000/mr/api/internal/search/saml20_sp'
 ```
-The query will AND the different inputs. Wildcards like .*surf.* are translated to a regular expression search. Specify booleans with 0 or 1 and leave the value empty for a does not exists query. The result will always - depending on the type of Metadata specified as a path variable - return some defaults fields. For SP / IdP Metadata the default fields are:
+The query will AND the different inputs. Wildcards like `.*surf.*` are translated to a regular expression search. Specify booleans with 0 or 1 and leave the value empty for a does `not exists` query. The result will always - depending on the type of Metadata specified as a path variable - return some defaults fields. For SP / IdP Metadata the default fields are:
 
 * entityid
 * state
@@ -71,4 +70,30 @@ And will return the following JSON:
 		}
 	}
 }]
+```
+## WRITE API
+The Write API is based on a merge principle. You specify the exact path of the values and the actually new values of the fields you want to update.
+The following example adds an IdP to the array of allowedEntities of the specified SP. Note that the _id of the Metadata you want to update must already be retrieved by a search query:
+```
+
+```
+## Ansible authentication & authorization configuration
+In the MR application configuration you specify - or override using ansible - the location of the MR api user configuration. This YML file contains all the internal API users, passwords and scopes. Example:
+```
+apiUsers:
+  - {
+      name: "attribute-aggregator",
+      password: "secret",
+      scopes: [READ]
+    }
+  - {
+      name: "pdp",
+      password: "secret",
+      scopes: [READ]
+    }
+  - {
+      name: "sp-portal",
+      password: "secret",
+      scopes: [READ, WRITE, PUSH]
+    }
 ```
