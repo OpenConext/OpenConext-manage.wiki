@@ -75,7 +75,11 @@ And will return the following JSON:
 The Write API is based on a merge principle. You specify the exact path of the values and the actually new values of the fields you want to update.
 The following example adds an IdP to the array of allowedEntities of the specified SP. Note that the _id of the Metadata you want to update must already be retrieved by a search query:
 ```
-
+TODO
+```
+The entire updated document is send back in response to the update:
+```
+TODO
 ```
 ## Ansible authentication & authorization configuration
 In the MR application configuration you specify - or override using ansible - the location of the MR api user configuration. This YML file contains all the internal API users, passwords and scopes. Example:
