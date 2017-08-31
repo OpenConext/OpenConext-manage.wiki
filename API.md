@@ -81,8 +81,71 @@ The following example adds an IdP to the array of allowedEntities of the specifi
 ```
 curl -H 'Content-Type: application/json' -u sp-portal:secret \ -X PUT -d '{"id": "bac56ecd-29aa-449f-81ff-109cff1f90c4", "type": "saml20_sp","pathUpdates": { "allowedall": false, "allowedEntities": [{ "name": "https://allow-me" }], "metaDataFields.description:en": "New description" }}' 'http://localhost:8080/mr/api/internal/metadata'
 ```
-The entire updated document is send back in response to the update.
-
+The entire updated document is send back in response to the update:
+```
+{
+	"id": "fa4fd71d-b9d1-4da7-95c2-3be6bbeaf1f0",
+	"version": 9,
+	"type": "saml20_sp",
+	"revision": {
+		"number": 22,
+		"created": 1504195745.015000000,
+		"parentId": null,
+		"updatedBy": "sp-portal"
+	},
+	"data": {
+		"id": 281,
+		"eid": 1,
+		"entityid": "https://engine.test.surfconext.nl/authentication/sp/metadata",
+		"revisionid": 13,
+		"state": "prodaccepted",
+		"type": "saml20-sp",
+		"metadataurl": "https://metatdataurl",
+		"allowedall": false,
+		"manipulation": null,
+		"user": "urn:collab:person:example.com:admin",
+		"created": "2015-12-16T17:11:17+01:00",
+		"ip": "145.100.191.122",
+		"revisionnote": "No revision note",
+		"active": true,
+		"arp": {
+			"attributes": {},
+			"enabled": false
+		},
+		"notes": null,
+		"metaDataFields": {
+			"displayName:nl": "OpenConext Engine",
+			"NameIDFormats:0": "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified",
+			"url:en": "https://engine.test.surfconext.nl",
+			"description:en": "OpenConext SSO Proxy",
+			"contacts:2:givenName": "Support",
+			"contacts:1:surName": "OpenConext",
+			"contacts:2:surName": "OpenConext",
+			"contacts:2:emailAddress": "support@openconext.org",
+			"description:nl": "OpenConext SSO Proxy",
+			"logo:0:width": "96",
+			"logo:0:url": "https://static.test.surfconext.nl/media/conext_logo.png",
+			"name:en": "OpenConext Engine",
+			"contacts:0:givenName": "Support",
+			"contacts:0:surName": "OpenConext Engine",
+			"contacts:1:emailAddress": "support@openconext.org",
+			"contacts:0:emailAddress": "support@openconext.org",
+			"AssertionConsumerService:0:Location": "https://engine.test.surfconext.nl/authentication/sp/consume-assertion",
+			"contacts:0:contactType": "technical",
+			"contacts:2:contactType": "administrative",
+			"logo:0:height": "96",
+			"contacts:1:contactType": "technical",
+			"contacts:1:givenName": "Support",
+			"name:nl": "OpenConext Engine",
+			"NameIDFormat": "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified",
+			"AssertionConsumerService:0:Binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST",
+			"url:nl": "https://engine.test.surfconext.nl",
+			"displayName:en": "OpenConext Engine"
+		},
+		"allowedEntities": []
+	}
+}
+```
 If an invalid request results in errors because of schema validations then a BAD_REQUEST is returned with the validation errors. The invalid request - invalid enum for NameIDFormat -:
 
 ```
