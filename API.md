@@ -14,7 +14,9 @@ The first API is self-explaining and only interesting for MR developers.
 The read API is very simple. It has one endpoint and you can specify which fields you want to fetch with the REQUESTED_ATTRIBUTES key and optionally which fields to search. Example:
 
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"metaDataFields.AssertionConsumerService:0:Location":".*","metaDataFields.coin:policy_enforcement_decision_required":"1","REQUESTED_ATTRIBUTES":["metaDataFields.AssertionConsumerService:0:Location","metaDataFields.coin:policy_enforcement_decision_required"]}'  'http://localhost:8080/mr/api/internal/search/saml20_sp'
+curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d \
+'{"metaDataFields.AssertionConsumerService:0:Location":".*","metaDataFields.coin:policy_enforcement_decision_required":"1","REQUESTED_ATTRIBUTES":["metaDataFields.AssertionConsumerService:0:Location","metaDataFields.coin:policy_enforcement_decision_required"]}' \
+'http://localhost:8080/mr/api/internal/search/saml20_sp'
 ```
 The query will AND the different inputs. Wildcards like `.*surf.*` are translated to a regular expression search. Specify booleans with 0 or 1 and leave the value empty for a does `not exists` query. The result will always - depending on the type of Metadata specified as a path variable - return some defaults fields. For SP / IdP Metadata the default fields are:
 
@@ -26,7 +28,9 @@ The query will AND the different inputs. Wildcards like `.*surf.*` are translate
 The following example will return the default fields and the ARP for the SP with the specified entityid:
 
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"entityid":"https://dmsonline.uvt.nl/nl/home","REQUESTED_ATTRIBUTES":["arp"]}' 'http://localhost:8080/mr/api/internal/search/saml20_sp'
+curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d \
+'{"entityid":"https://dmsonline.uvt.nl/nl/home","REQUESTED_ATTRIBUTES":["arp"]}' \
+'http://localhost:8080/mr/api/internal/search/saml20_sp'
 ```
 And will return the following JSON:
 ```
@@ -75,14 +79,16 @@ And will return the following JSON:
 The Write API is based on a merge principle. You specify the exact path of the values and the actually new values of the fields you want to update.
 The following example adds an IdP to the array of allowedEntities of the specified SP, sets the top-level attribute `allowedall` to `false` and finally updates or adds the metadata field `description:en`. Note that the id of the Metadata you want to update must already be retrieved by a search query:
 ```
-curl -H 'Content-Type: application/json' -u sp-portal:secret  -X PUT -d '{"id": "bac56ecd-29aa-449f-81ff-109cff1f90c4", "type": "saml20_sp","pathUpdates": { "allowedall": false, "allowedEntities": [{ "name": "https://allow-me" }], "metaDataFields.description:en": "New description" }}' 'http://localhost:8080/mr/api/internal/metadata'
+curl -H 'Content-Type: application/json' -u sp-portal:secret \ -X PUT -d '{"id": "bac56ecd-29aa-449f-81ff-109cff1f90c4", "type": "saml20_sp","pathUpdates": { "allowedall": false, "allowedEntities": [{ "name": "https://allow-me" }], "metaDataFields.description:en": "New description" }}' 'http://localhost:8080/mr/api/internal/metadata'
 ```
 The entire updated document is send back in response to the update.
 
 If an invalid request results in errors because of schema validations then a BAD_REQUEST is returned with the validation errors. The invalid request - invalid enum for NameIDFormat -:
 
 ```
-curl -H 'Content-Type: application/json' -u sp-portal:secret  -X PUT -d '{"id": "fa4fd71d-b9d1-4da7-95c2-3be6bbeaf1f0","type": "saml20_sp","pathUpdates": {"metaDataFields.NameIDFormats:0": "bogus"}}' 'http://localhost:8080/mr/api/internal/metadata'
+curl -H 'Content-Type: application/json' -u sp-portal:secret  -X PUT \ 
+-d '{"id": "fa4fd71d-b9d1-4da7-95c2-3be6bbeaf1f0","type": "saml20_sp","pathUpdates": {"metaDataFields.NameIDFormats:0": "bogus"}}' \ 
+'http://localhost:8080/mr/api/internal/metadata'
 ```
 And the result:
 ```
