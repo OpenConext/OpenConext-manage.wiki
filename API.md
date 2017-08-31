@@ -14,7 +14,7 @@ The first API is self-explaining and only interesting for MR developers.
 The read API is very simple. It has one endpoint and you can specify which fields you want to fetch with the REQUESTED_ATTRIBUTES key and optionally which fields to search. Example:
 
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"metaDataFields.AssertionConsumerService:0:Location":".*","metaDataFields.coin:policy_enforcement_decision_required":"1","REQUESTED_ATTRIBUTES":["metaDataFields.AssertionConsumerService:0:Location","metaDataFields.coin:policy_enforcement_decision_required"]}'  'http://localhost:3000/mr/api/internal/search/saml20_sp'
+curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"metaDataFields.AssertionConsumerService:0:Location":".*","metaDataFields.coin:policy_enforcement_decision_required":"1","REQUESTED_ATTRIBUTES":["metaDataFields.AssertionConsumerService:0:Location","metaDataFields.coin:policy_enforcement_decision_required"]}'  'http://localhost:8080/mr/api/internal/search/saml20_sp'
 ```
 The query will AND the different inputs. Wildcards like `.*surf.*` are translated to a regular expression search. Specify booleans with 0 or 1 and leave the value empty for a does `not exists` query. The result will always - depending on the type of Metadata specified as a path variable - return some defaults fields. For SP / IdP Metadata the default fields are:
 
@@ -26,7 +26,7 @@ The query will AND the different inputs. Wildcards like `.*surf.*` are translate
 The following example will return the default fields and the ARP for the SP with the specified entityid:
 
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"entityid":"https://dmsonline.uvt.nl/nl/home","REQUESTED_ATTRIBUTES":["arp"]}' 'http://localhost:3000/mr/api/internal/search/saml20_sp'
+curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"entityid":"https://dmsonline.uvt.nl/nl/home","REQUESTED_ATTRIBUTES":["arp"]}' 'http://localhost:8080/mr/api/internal/search/saml20_sp'
 ```
 And will return the following JSON:
 ```
