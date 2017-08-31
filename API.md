@@ -75,19 +75,27 @@ And will return the following JSON:
 The Write API is based on a merge principle. You specify the exact path of the values and the actually new values of the fields you want to update.
 The following example adds an IdP to the array of allowedEntities of the specified SP, sets the top-level attribute `allowedall` to `false` and finally updates or adds the metadata field `description:en`. Note that the id of the Metadata you want to update must already be retrieved by a search query:
 ```
-{
-	"id": "bac56ecd-29aa-449f-81ff-109cff1f90c4",
-	"type": "saml20_sp",
-	"pathUpdates": {
-		"allowedall": false,
-		"allowedEntities": [{
-			"name": "https://allow-me"
-		}],
-		"metaDataFields.description:en": "New description"
-	}
-}
+curl -H 'Content-Type: application/json' -u sp-portal:secret  -X PUT -d '{"id": "bac56ecd-29aa-449f-81ff-109cff1f90c4", "type": "saml20_sp","pathUpdates": { "allowedall": false, "allowedEntities": [{ "name": "https://allow-me" }], "metaDataFields.description:en": "New description" }}' 'http://localhost:8080/mr/api/internal/metadata'
 ```
 The entire updated document is send back in response to the update.
+
+If an invalid request results in errors because of schema validations then a BAD_REQUEST is returned with the validation errors. The invalid request - invalid enum for NameIDFormat -:
+
+```
+curl -H 'Content-Type: application/json' -u sp-portal:secret  -X PUT -d '{"id": "fa4fd71d-b9d1-4da7-95c2-3be6bbeaf1f0","type": "saml20_sp","pathUpdates": {"metaDataFields.NameIDFormats:0": "bogus"}}' 'http://localhost:8080/mr/api/internal/metadata'
+```
+And the result:
+```
+{
+	"timestamp": 1504194606120,
+	"status": 500,
+	"error": "Internal Server Error",
+	"exception": "org.everit.json.schema.ValidationException",
+	"message": "#/metaDataFields/NameIDFormats:0: bogus is not a valid enum value",
+	"path": "/mr/api/internal/metadata",
+	"validations": "#/metaDataFields/NameIDFormats:0: bogus is not a valid enum value"
+}
+```
 
 ## Ansible authentication & authorization configuration
 In the MR application configuration you specify - or override using ansible - the location of the MR api user configuration. This YML file contains all the internal API users, passwords and scopes. Example:
