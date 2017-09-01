@@ -18,6 +18,10 @@ curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d \
 '{"metaDataFields.AssertionConsumerService:0:Location":".*","metaDataFields.coin:policy_enforcement_decision_required":"1","REQUESTED_ATTRIBUTES":["metaDataFields.AssertionConsumerService:0:Location","metaDataFields.coin:policy_enforcement_decision_required"]}' \
 'http://localhost:8080/mr/api/internal/search/saml20_sp'
 ```
+Or against a deployed application on a test environment:
+```
+curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"metaDataFields.AssertionConsumerService:0:Location":".*","REQUESTED_ATTRIBUTES":["entityid"]}' 'https://metadata-registry.test2.surfconext.nl/mr/api/internal/search/saml20_sp'
+```
 The query will AND the different inputs. Wildcards like `.*surf.*` are translated to a regular expression search. Specify booleans with 0 or 1 and leave the value empty for a does `not exists` query. The result will always - depending on the type of Metadata specified as a path variable - return some defaults fields. For SP / IdP Metadata the default fields are:
 
 * entityid
