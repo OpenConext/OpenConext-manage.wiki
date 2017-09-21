@@ -1,9 +1,9 @@
 # Manage API's
 
-Manage has three API's:
+Manage has two API's:
 
 * Client API for the Manage JavaScript GUI application which is secured using federative authentication (using shibboleth)
-* Internal READ API and internal WRITE API for other applications secured by basic authentication and scopes (using ansible)
+* Internal READ / WRITE API for other applications secured by basic authentication and scopes (using ansible)
 
 ## Client API
 
