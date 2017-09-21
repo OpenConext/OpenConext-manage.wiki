@@ -1,1 +1,1 @@
-Welcome to the OpenConext-metadata-registry wiki!
+Welcome to the OpenConext-manage wiki!
