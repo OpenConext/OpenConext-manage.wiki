@@ -1,13 +1,13 @@
-# Metadata-Registry (MR) API's
+# Manage API's
 
-MR has three API's:
+Manage has three API's:
 
-* Client API for the MR JavaScript GUI application which is secured using federative authentication (using shibboleth)
+* Client API for the Manage JavaScript GUI application which is secured using federative authentication (using shibboleth)
 * Internal READ API and internal WRITE API for other applications secured by basic authentication and scopes (using ansible)
 
 ## Client API
 
-The first API is self-explaining and only interesting for MR developers.
+The first API is self-explaining and only interesting for Manage developers.
 
 ## READ API
 
@@ -16,11 +16,11 @@ The read API is very simple. It has one endpoint and you can specify which field
 ```
 curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d \
 '{"metaDataFields.AssertionConsumerService:0:Location":".*","metaDataFields.coin:policy_enforcement_decision_required":"1","REQUESTED_ATTRIBUTES":["metaDataFields.AssertionConsumerService:0:Location","metaDataFields.coin:policy_enforcement_decision_required"]}' \
-'http://localhost:8080/mr/api/internal/search/saml20_sp'
+'http://localhost:8080/manage/api/internal/search/saml20_sp'
 ```
 Or against a deployed application on a test environment:
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"metaDataFields.AssertionConsumerService:0:Location":".*","REQUESTED_ATTRIBUTES":["entityid"]}' 'https://metadata-registry.test2.surfconext.nl/mr/api/internal/search/saml20_sp'
+curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"metaDataFields.AssertionConsumerService:0:Location":".*","REQUESTED_ATTRIBUTES":["entityid"]}' 'https://manage.test2.surfconext.nl/manage/api/internal/search/saml20_sp'
 ```
 The query will AND the different inputs. Wildcards like `.*surf.*` are translated to a regular expression search. Specify booleans with 0 or 1 and leave the value empty for a does `not exists` query. The result will always - depending on the type of Metadata specified as a path variable - return some defaults fields. For SP / IdP Metadata the default fields are:
 
@@ -34,7 +34,7 @@ The following example will return the default fields and the ARP for the SP with
 ```
 curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d \
 '{"entityid":"https://dmsonline.uvt.nl/nl/home","REQUESTED_ATTRIBUTES":["arp"]}' \
-'http://localhost:8080/mr/api/internal/search/saml20_sp'
+'http://localhost:8080/manage/api/internal/search/saml20_sp'
 ```
 And will return the following JSON:
 ```
@@ -85,7 +85,7 @@ The following example adds an IdP to the array of allowedEntities of the specifi
 ```
 curl -H 'Content-Type: application/json' -u sp-portal:secret \
 -X PUT -d '{"id": "bac56ecd-29aa-449f-81ff-109cff1f90c4", "type": "saml20_sp","pathUpdates": { "allowedall": false, "allowedEntities": [{ "name": "https://allow-me" }], "metaDataFields.description:en": "New description" }}' \
-'http://localhost:8080/mr/api/internal/metadata'
+'http://localhost:8080/manage/api/internal/metadata'
 ```
 The entire updated document is send back in response to the update:
 ```
@@ -157,7 +157,7 @@ If an invalid request results in errors because of schema validations then a `BA
 ```
 curl -H 'Content-Type: application/json' -u sp-portal:secret  -X PUT \ 
 -d '{"id": "fa4fd71d-b9d1-4da7-95c2-3be6bbeaf1f0","type": "saml20_sp","pathUpdates": {"metaDataFields.NameIDFormats:0": "bogus"}}' \ 
-'http://localhost:8080/mr/api/internal/metadata'
+'http://localhost:8080/manage/api/internal/metadata'
 ```
 And the result:
 ```
@@ -167,13 +167,13 @@ And the result:
 	"error": "Internal Server Error",
 	"exception": "org.everit.json.schema.ValidationException",
 	"message": "#/metaDataFields/NameIDFormats:0: bogus is not a valid enum value",
-	"path": "/mr/api/internal/metadata",
+	"path": "/manage/api/internal/metadata",
 	"validations": "#/metaDataFields/NameIDFormats:0: bogus is not a valid enum value"
 }
 ```
 
 ## Ansible authentication & authorization configuration
-In the MR application configuration you specify - or override using ansible - the location of the MR api user configuration. This YML file contains all the internal API users, passwords and scopes. Example:
+In the Manage application configuration you specify - or override using ansible - the location of the Manage api user configuration. This YML file contains all the internal API users, passwords and scopes. Example:
 ```
 apiUsers:
   - {
