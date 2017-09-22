@@ -162,9 +162,9 @@ curl -H 'Content-Type: application/json' -u sp-portal:secret  -X PUT \
 And the result:
 ```
 {
-	"timestamp": 1504194606120,
-	"status": 500,
-	"error": "Internal Server Error",
+	"timestamp": 1506060789246,
+	"status": 400,
+	"error": "org.everit.json.schema.ValidationException",
 	"exception": "org.everit.json.schema.ValidationException",
 	"message": "#/metaDataFields/NameIDFormats:0: bogus is not a valid enum value",
 	"path": "/manage/api/internal/metadata",
