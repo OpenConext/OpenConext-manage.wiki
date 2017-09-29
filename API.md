@@ -11,7 +11,12 @@ The first API is self-explaining and only interesting for Manage developers.
 
 ## READ API
 
-The read API is very simple. It has one endpoint and you can specify which fields you want to fetch with the REQUESTED_ATTRIBUTES key and optionally which fields to search. Example:
+The read API is very simple. It has two endpoints: one for searching and one for retrieval of entire documents by 
+primary key.
+ 
+### Search API
+You can specify which fields you want to fetch with the REQUESTED_ATTRIBUTES key and optionally which fields to 
+search. Example:
 
 ```
 curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d \
@@ -80,13 +85,26 @@ And will return the following JSON:
 }]
 
 ```
+### Document retrieval API
+In order to use this API call you need to know the primary key of the MetaData which is returned in the Search API. 
+You can not store the primary key in your own database as it might change (as we re-migrate the data).
+
+```
+curl -u sp-portal:secret -H 'Content-Type: application/json' 'http://localhost:8080/manage/api/internal/metadata/saml20_sp/176584e4-6f0c-4ec2-a0b9-e1bac1ad1aab'
+```
+
+
 ## WRITE API
-The Write API is based on a merge principle. You specify the exact path of the values and the actually new values of the fields you want to update.
+There are basically two Write API's. One is based on a merge principle and one is based on a you-provide-everything 
+principle.
+ 
+### MERGE WRITE
+You specify the exact path of the values and the actually new values of the fields you want to update.
 The following example adds an IdP to the array of allowedEntities of the specified SP, sets the top-level attribute `allowedall` to `false` and finally updates or adds the metadata field `description:en`. Note that the id of the Metadata you want to update must already be retrieved by a search query:
 ```
 curl -H 'Content-Type: application/json' -u sp-portal:secret \
 -X PUT -d '{"id": "bac56ecd-29aa-449f-81ff-109cff1f90c4", "type": "saml20_sp","pathUpdates": { "allowedall": false, "allowedEntities": [{ "name": "https://allow-me" }], "metaDataFields.description:en": "New description" }}' \
-'http://localhost:8080/manage/api/internal/metadata'
+'http://localhost:8080/manage/api/internal/merge'
 ```
 The entire updated document is send back in response to the update:
 ```
@@ -172,6 +190,27 @@ And the result:
 	"validations": "#/metaDataFields/NameIDFormats:0: bogus is not a valid enum value"
 }
 ```
+### PROVIDE-EVERYTHING WRITE
+To create a new MetaData you can POST the entire document to the API:
+
+```
+curl -H 'Content-Type: application/json' -u sp-portal:secret \
+-X POST -d '${THE_ENTIRE_DOCUMENT}' \
+'http://localhost:8080/manage/api/internal/metadata'
+```
+
+With the provide-everything WRITE API you can also change the document by a PUT of the entire valid MetaData to the 
+server. It is required that you have all the data and thus it is required you fetched the MetaData by its primary key
+ and not using the Search API:
+
+After changing MetaData you can use the following PUT to make updates:
+```
+curl -H 'Content-Type: application/json' -u sp-portal:secret \
+-X PUT -d '${THE_ENTIRE_DOCUMENT}' \
+'http://localhost:8080/manage/api/internal/metadata'
+```
+
+### Validation
 There is also a Validate endpoint which can be used to validate metadata before actually saving the metadata: 
 ```
 curl -H 'Content-Type: application/json' -u sp-portal:secret  -X POST \
