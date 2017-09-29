@@ -93,7 +93,6 @@ You can not store the primary key in your own database as it might change (as we
 curl -u sp-portal:secret -H 'Content-Type: application/json' 'http://localhost:8080/manage/api/internal/metadata/saml20_sp/176584e4-6f0c-4ec2-a0b9-e1bac1ad1aab'
 ```
 
-
 ## WRITE API
 There are basically two Write API's. One is based on a merge principle and one is based on a you-provide-everything 
 principle.
@@ -229,6 +228,14 @@ HTTP/1.1 400
 	"validations": "#/metaDataFields/AssertionConsumerService:0:Binding: bogus is not a valid enum value"
 }
 ```
+## Push new metadata to EB
+After updating the MetaData the changes need to be pushed by Manage to EB. There is a endpoint to initiate the push. 
+The configured API client will need the PUSH scope in order to perform the PUSH.
+
+```
+curl -u sp-portal:secret -H 'Content-Type: application/json' 'http://localhost:8080/manage/api/internal/push'
+``` 
+
 ## Ansible authentication & authorization configuration
 In the Manage application configuration you specify - or override using ansible - the location of the Manage api user configuration. This YML file contains all the internal API users, passwords and scopes. Example:
 ```
