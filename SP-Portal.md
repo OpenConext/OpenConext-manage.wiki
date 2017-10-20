@@ -42,7 +42,7 @@ are deductable by parsing the `validations` field:
 
 ## Update existing SP
 
-To update an existing SP one will need the internal ID and current version. If is returned when a SP is created. If is a new session then the 
+To update an existing SP one will need the internal ID and current version which are returned when a SP is created. If the user is a new session then the 
 internal ID of the `saml20_sp` MetaData must be retrieved using the search API:
 ```
 curl -H 'Content-Type: application/json' -u sp-portal:secret  -X POST -d '{"entityid":"${ENTITY_ID}"}' 'http://localhost:8080/manage/api/internal/search/saml20_sp'
@@ -64,8 +64,10 @@ which will return one entry (if any) containing the ID anv version of the SP.
 ```
 Using the ID of the MetaData the MetaData XML can be retrieved using the endpoint `http://localhost:8080/manage/api/internal/sp-metadata/{id}`.
 
-To update a SP you have several options, but for the SP-portal the easiest option is to PUT the changed metadata wrapped in JSON with the element xml to
-`http://localhost:8080/manage/api/internal/update-sp/`. The 3 possible results are exactly the same as the POST to `/manage/api/internal/new-sp`.
+To update a SP you have several options, but for the SP-portal the easiest option is to PUT the changed metadata wrapped in JSON with the element xml 
+(analogue to the create SP call) to `http://localhost:8080/manage/api/internal/update-sp/`. 
+
+The 3 possible results are exactly the same as the POST to `/manage/api/internal/new-sp`.
 
  
 
