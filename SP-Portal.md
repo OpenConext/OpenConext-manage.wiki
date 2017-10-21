@@ -47,7 +47,7 @@ internal ID of the `saml20_sp` MetaData must be retrieved using the search API:
 ```
 curl -H 'Content-Type: application/json' -u sp-portal:secret  -X POST -d '{"entityid":"${ENTITY_ID}"}' 'http://localhost:8080/manage/api/internal/search/saml20_sp'
 ```
-which will return one entry (if any) containing the ID anv version of the SP.
+which will return one entry (if any) containing the ID and version of the SP.
 ```
 [{
 	"_id": "1bebe55c-ce15-4035-bff1-fd1eaba9fcb7",
