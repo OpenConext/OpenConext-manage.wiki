@@ -12,10 +12,10 @@ in JSON like this:
 {"xml": "${XML_METATDATA}"}
 ```
 
-will result in a new MetaData type of `saml20_sp`. There a three scenario:s:
+will result in a new MetaData type of `saml20_sp`. There a three possible responses:
 
-1. Success and the new JSON MetaData including generated ID and version is returned
-2. Validation fails with response code 400. The JSON returned contains detailed information about the validation errors
+1. Success (e.g. 200) and the new JSON MetaData including generated ID and version is returned
+2. Validation fails with response code 400. The JSON returned contains detailed information; the validation errors
 are deductable by parsing the `validations` field:
 ```
 {
