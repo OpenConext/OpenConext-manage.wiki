@@ -83,7 +83,76 @@ And will return the following JSON:
 		}
 	}
 }]
-
+```
+If you omit the `REQUESTED_ATTRIBUTES` and add the parameter `ALL_ATTRIBUTES` with the value `true` all the fields will be returned. Example:
+```
+curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true}' 'http://localhost:8080/manage/api/internal/search/saml20_sp' | python -m json.tool 
+```
+Will return (result shortened for readability):
+```
+[    
+  {
+        "_id": "0eda9504-0be6-4966-ad01-37b2daae2439",
+        "data": {
+            "active": true,
+            "allowedEntities": [],
+            "allowedall": true,
+            "arp": {
+                "attributes": {
+                    "urn:mace:dir:attribute-def:displayName": [
+                        {
+                            "source": "idp",
+                            "value": "*"
+                        }
+                    ],
+                    "urn:mace:dir:attribute-def:eduPersonPrincipalName": [
+                        {
+                            "source": "idp",
+                            "value": "*"
+                        }
+                    ]
+                },
+                "enabled": true
+            },
+            "created": "2016-01-28T15:22:02+01:00",
+            "eid": 54,
+            "entityid": "http://orcid.test.surfconext.nl/authentication/metadata",
+            "id": 348,
+            "ip": "145.100.191.122",
+            "manipulation": null,
+            "metaDataFields": {
+                "AssertionConsumerService:0:Binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST",
+                "AssertionConsumerService:0:Location": "http://orcid.test.surfconext.nl/authentication/consume-assertion",
+                "AssertionConsumerService:0:index": "0",
+                "NameIDFormat": "urn:oasis:names:tc:SAML:2.0:nameid-format:transient",
+                "contacts:0:contactType": "technical",
+                "contacts:1:contactType": "technical",
+                "contacts:2:contactType": "technical",
+                "description:en": "Connection server - only used for OrcID now",
+                "description:nl": "Connection server - only used for OrcID now",
+                "logo:0:height": "60",
+                "logo:0:url": "https://.png",
+                "logo:0:width": "120",
+                "name:en": "OpenConext connection server",
+                "name:nl": "OpenConext connection server"
+            },
+            "metadataurl": "http://orcid.test.surfconext.nl/authentication/metadata",
+            "notes": null,
+            "revisionid": 4,
+            "revisionnote": "No revision note",
+            "state": "prodaccepted",
+            "type": "saml20-sp",
+            "user": "urn:collab:person:example.com:admin"
+        },
+        "revision": {
+            "created": 1453990922000,
+            "number": 4,
+            "updatedBy": "urn:collab:person:example.com:admin"
+        },
+        "type": "saml20_sp",
+        "version": 0
+    }
+]
 ```
 ### Document retrieval API
 In order to use this API call you need to know the primary key of the MetaData which is returned in the Search API. 
