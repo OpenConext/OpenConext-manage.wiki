@@ -154,6 +154,10 @@ Will return (result shortened for readability):
     }
 ]
 ```
+Another example agains the test2 environment to retrieve all single tenant templates:
+```
+curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true}' 'https://manage.test2.surfconext.nl/manage/api/internal/search/single_tenant_template' | python -m json.tool
+```
 ### Document retrieval API
 In order to use this API call you need to know the primary key of the MetaData which is returned in the Search API. 
 You can not store the primary key in your own database as it might change (as we re-migrate the data).
