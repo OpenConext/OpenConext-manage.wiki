@@ -3,7 +3,8 @@
 Manage has two API's:
 
 * Client API for the Manage JavaScript GUI application which is secured using federative authentication (using shibboleth)
-* Internal READ / WRITE API for other applications secured by basic authentication and scopes (using ansible)
+* Internal Metadata READ / WRITE API for other applications secured by basic authentication and scopes (using ansible)
+* Internal Stats READ API for the statistics application secured by basic authentication (using ansible)
 
 ## Client API
 
@@ -316,6 +317,32 @@ The configured API client will need the PUSH scope in order to perform the PUSH.
 ```
 curl -u sp-portal:secret -H 'Content-Type: application/json' 'http://localhost:8080/manage/api/internal/push'
 ``` 
+
+## Stats API
+The Stats API has dedicated endpoints to retrieve consolidated metadata.
+
+All SP's / IdP's and Revisions sorted on eid / revision.number and without any where clause:
+```
+curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/revisions' | python -m json.tool 
+```
+Respectively all unique SP's / IdP's and Revisions sorted on eid / revision.number. A provider is considered unique based on the `entityId`, `coin:instutiontion_id` and `state` (prod or acc).
+```
+curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/uniques/saml20_sp' | python -m json.tool
+curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/uniques/saml20_idp' | python -m json.tool
+```  
+All unique and allowed SP / IdP connections based on the unique list retrieved on the previous query and filtered further on the `allowedall` and `allowedEntities` attributes.
+```
+curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/connections' | python -m json.tool 
+```
+All SP's / IdPs and Revisions that can not be connected to:
+```
+curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/none_allowed' | python -m json.tool
+```
+All SP's / IdPs and Revisions that can not be connected to - this list MUST be empty:
+```
+curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/new_providers' | python -m json.tool
+```
+
 
 ## Ansible authentication & authorization configuration
 In the Manage application configuration you specify - or override using ansible - the location of the Manage api user configuration. This YML file contains all the internal API users, passwords and scopes. Example:
