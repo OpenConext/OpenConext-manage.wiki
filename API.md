@@ -1,6 +1,6 @@
 # Manage API's
 
-Manage has two API's:
+Manage has three API's:
 
 * Client API for the Manage JavaScript GUI application which is secured using federative authentication (using shibboleth)
 * Internal Metadata READ / WRITE API for other applications secured by basic authentication and scopes (using ansible)
@@ -26,13 +26,13 @@ curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d \
 ```
 Or against a deployed application on a test environment:
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"metaDataFields.AssertionConsumerService:0:Location":".*","REQUESTED_ATTRIBUTES":["entityid"]}' 'https://manage.test2.surfconext.nl/manage/api/internal/search/saml20_sp'
+curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"metaDataFields.AssertionConsumerService:0:Location":".*","REQUESTED_ATTRIBUTES":["entityid"]}' 'https://manage.example.org/manage/api/internal/search/saml20_sp'
 ```
 The query will default AND the different inputs. To query with the logical OR operator you need to specify the optional LOGICAL_OPERATOR_IS_AND post parameter to `false`.
 ```
 curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"metaDataFields.contacts:0:contactType":"technical","metaDataFields.contacts:1:contactType":"technical","metaDataFields.contacts:2:contactType":"technical","REQUESTED_ATTRIBUTES":["metaDataFields.contacts:0:emailAddress", "metaDataFields.contacts:0:contactType","metaDataFields.contacts:1:emailAddress", "metaDataFields.contacts:1:contactType","metaDataFields.contacts:2:emailAddress", "metaDataFields.contacts:2:contactType"],"LOGICAL_OPERATOR_IS_AND": false }' 'http://localhost:8080/manage/api/internal/search/saml20_sp' | python -m json.tool
 ```
-Wildcards like `.*surf.*` are translated to a regular expression search. Specify booleans with 0 or 1 and leave the value empty for a does `not exists` query. The result will always - depending on the type of Metadata specified as a path variable - return some defaults fields. For SP / IdP Metadata the default fields are:
+Wildcards like `.*shib.*` are translated to a regular expression search. Specify booleans with 0 or 1 and leave the value empty for a does `not exists` query. The result will always - depending on the type of Metadata specified as a path variable - return some defaults fields. For SP / IdP Metadata the default fields are:
 
 * entityid
 * state
@@ -47,11 +47,11 @@ curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d \
 'http://localhost:8080/manage/api/internal/search/saml20_sp'
 ```
 And will return the following JSON:
-```
+```json
 [{
 	"_id": "362c928f-e80c-4318-a04e-c7dc072c131c",
 	"data": {
-		"entityid": "https://dmsonline.uvt.nl/nl/home",
+		"entityid": "https://example.org/nl/home",
 		"state": "testaccepted",
 		"arp": {
 			"attributes": {
@@ -83,8 +83,8 @@ And will return the following JSON:
 			"enabled": true
 		},
 		"metaDataFields": {
-			"name:en": "DMS | Delcomkje",
-			"name:nl": "DMS | Delcomkje"
+			"name:en": "Example SP",
+			"name:nl": "Voorbeeld-SP"
 		}
 	}
 }]
@@ -94,7 +94,7 @@ If you omit the `REQUESTED_ATTRIBUTES` and add the parameter `ALL_ATTRIBUTES` wi
 curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true}' 'http://localhost:8080/manage/api/internal/search/saml20_sp' | python -m json.tool 
 ```
 Will return (result shortened for readability):
-```
+```json
 [    
   {
         "_id": "0eda9504-0be6-4966-ad01-37b2daae2439",
@@ -121,27 +121,27 @@ Will return (result shortened for readability):
             },
             "created": "2016-01-28T15:22:02+01:00",
             "eid": 54,
-            "entityid": "http://orcid.test.surfconext.nl/authentication/metadata",
+            "entityid": "http://example.openconext.org/authentication/metadata",
             "id": 348,
             "ip": "145.100.191.122",
             "manipulation": null,
             "metaDataFields": {
                 "AssertionConsumerService:0:Binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST",
-                "AssertionConsumerService:0:Location": "http://orcid.test.surfconext.nl/authentication/consume-assertion",
+                "AssertionConsumerService:0:Location": "http://example.openconext.org/authentication/consume-assertion",
                 "AssertionConsumerService:0:index": "0",
                 "NameIDFormat": "urn:oasis:names:tc:SAML:2.0:nameid-format:transient",
                 "contacts:0:contactType": "technical",
                 "contacts:1:contactType": "technical",
                 "contacts:2:contactType": "technical",
-                "description:en": "Connection server - only used for OrcID now",
-                "description:nl": "Connection server - only used for OrcID now",
+                "description:en": "Connection server - now",
+                "description:nl": "Connection server - now",
                 "logo:0:height": "60",
                 "logo:0:url": "https://.png",
                 "logo:0:width": "120",
                 "name:en": "OpenConext connection server",
                 "name:nl": "OpenConext connection server"
             },
-            "metadataurl": "http://orcid.test.surfconext.nl/authentication/metadata",
+            "metadataurl": "http://example.openconext.org/authentication/metadata",
             "notes": null,
             "revisionid": 4,
             "revisionnote": "No revision note",
@@ -159,13 +159,13 @@ Will return (result shortened for readability):
     }
 ]
 ```
-Another example agains the test2 environment to retrieve all single tenant templates:
+Another example to retrieve all single tenant templates:
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true}' 'https://manage.test2.surfconext.nl/manage/api/internal/search/single_tenant_template' | python -m json.tool
+curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true}' 'https://manage.example.org/manage/api/internal/search/single_tenant_template' | python -m json.tool
 ```
 Or to retrieve a single / complete IDP by entityId:
 ```
- curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true, "entityid":"http://mock-idp"}' 'https://manage.test2.surfconext.nl//manage/api/internal/search/saml20_idp' | python -m json.tool
+ curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true, "entityid":"http://mock-idp"}' 'https://manage.example.org/manage/api/internal/search/saml20_idp' | python -m json.tool
 ```
 ### Document retrieval API
 In order to use this API call you need to know the primary key of the MetaData which is returned in the Search API. 
@@ -187,8 +187,8 @@ curl -H 'Content-Type: application/json' -u sp-portal:secret \
 -X PUT -d '{"id": "bac56ecd-29aa-449f-81ff-109cff1f90c4", "type": "saml20_sp","pathUpdates": { "allowedall": false, "allowedEntities": [{ "name": "https://allow-me" }], "metaDataFields.description:en": "New description" }}' \
 'http://localhost:8080/manage/api/internal/merge'
 ```
-The entire updated document is send back in response to the update:
-```
+The entire updated document is sent back in response to the update:
+```json
 {
 	"id": "fa4fd71d-b9d1-4da7-95c2-3be6bbeaf1f0",
 	"version": 9,
@@ -202,7 +202,7 @@ The entire updated document is send back in response to the update:
 	"data": {
 		"id": 281,
 		"eid": 1,
-		"entityid": "https://engine.test.surfconext.nl/authentication/sp/metadata",
+		"entityid": "https://engine.test.openconext.org/authentication/sp/metadata",
 		"revisionid": 13,
 		"state": "prodaccepted",
 		"type": "saml20-sp",
@@ -222,7 +222,7 @@ The entire updated document is send back in response to the update:
 		"metaDataFields": {
 			"displayName:nl": "OpenConext Engine",
 			"NameIDFormats:0": "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified",
-			"url:en": "https://engine.test.surfconext.nl",
+			"url:en": "https://engine.openconext.org",
 			"description:en": "OpenConext SSO Proxy",
 			"contacts:2:givenName": "Support",
 			"contacts:1:surName": "OpenConext",
@@ -230,13 +230,13 @@ The entire updated document is send back in response to the update:
 			"contacts:2:emailAddress": "support@openconext.org",
 			"description:nl": "OpenConext SSO Proxy",
 			"logo:0:width": "96",
-			"logo:0:url": "https://static.test.surfconext.nl/media/conext_logo.png",
+			"logo:0:url": "https://static.test.openconext.org.nl/media/conext_logo.png",
 			"name:en": "OpenConext Engine",
 			"contacts:0:givenName": "Support",
 			"contacts:0:surName": "OpenConext Engine",
 			"contacts:1:emailAddress": "support@openconext.org",
 			"contacts:0:emailAddress": "support@openconext.org",
-			"AssertionConsumerService:0:Location": "https://engine.test.surfconext.nl/authentication/sp/consume-assertion",
+			"AssertionConsumerService:0:Location": "https://engine.test.openconext.org/authentication/sp/consume-assertion",
 			"contacts:0:contactType": "technical",
 			"contacts:2:contactType": "administrative",
 			"logo:0:height": "96",
@@ -245,7 +245,7 @@ The entire updated document is send back in response to the update:
 			"name:nl": "OpenConext Engine",
 			"NameIDFormat": "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified",
 			"AssertionConsumerService:0:Binding": "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST",
-			"url:nl": "https://engine.test.surfconext.nl",
+			"url:nl": "https://engine.test.openconext.org",
 			"displayName:en": "OpenConext Engine"
 		},
 		"allowedEntities": []
@@ -260,7 +260,7 @@ curl -H 'Content-Type: application/json' -u sp-portal:secret  -X PUT \
 'http://localhost:8080/manage/api/internal/metadata'
 ```
 And the result:
-```
+```json
 {
 	"timestamp": 1506060789246,
 	"status": 400,
@@ -346,7 +346,7 @@ curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/ma
 
 ## Ansible authentication & authorization configuration
 In the Manage application configuration you specify - or override using ansible - the location of the Manage api user configuration. This YML file contains all the internal API users, passwords and scopes. Example:
-```
+```yaml
 apiUsers:
   - {
       name: "attribute-aggregator",
