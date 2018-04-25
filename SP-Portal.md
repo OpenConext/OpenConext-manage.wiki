@@ -8,7 +8,7 @@ and UI-friendly flows.
 Posting XML metadata of a SP with the credentials - basic auth - to the endpoint `/manage/api/internal/new-sp` wrapped
 in JSON like this:
 
-```
+```json
 {"xml": "${XML_METATDATA}"}
 ```
 
@@ -16,8 +16,8 @@ will result in a new MetaData type of `saml20_sp`. There a three possible respon
 
 1. Success (e.g. 200) and the new JSON MetaData including generated ID and version is returned
 2. Validation fails with response code 400. The JSON returned contains detailed information; the validation errors
-are deductable by parsing the `validations` field:
-```
+are deductible by parsing the `validations` field:
+```json
 {
 	"timestamp": 1508497262513,
 	"status": 400,
@@ -29,13 +29,13 @@ are deductable by parsing the `validations` field:
 }
 ```
 3. The entity ID already exists for an `saml20_sp` MetaData instance:
-```
+```json
 {
 	"timestamp": 1508497483957,
 	"status": 400,
 	"error": "Bad Request",
 	"exception": "manage.exception.DuplicateEntityIdException",
-	"message": "There already exists a MetaData entry with entityId: https://profile.test2.surfconext.nl/authentication/metadata",
+	"message": "There already exists a MetaData entry with entityId: https://profile.example.org/authentication/metadata",
 	"path": "/manage/api/internal/new-sp"
 }
 ```
@@ -48,7 +48,7 @@ internal ID of the `saml20_sp` MetaData must be retrieved using the search API:
 curl -H 'Content-Type: application/json' -u sp-portal:secret  -X POST -d '{"entityid":"${ENTITY_ID}"}' 'http://localhost:8080/manage/api/internal/search/saml20_sp'
 ```
 which will return one entry (if any) containing the ID and version of the SP.
-```
+```json
 [{
 	"_id": "1bebe55c-ce15-4035-bff1-fd1eaba9fcb7",
 	"version": 2,
