@@ -1,1 +1,1 @@
-In the top menu you can choose to import metadata and thus create a new metadata entry. When importing from an URL you can use the 'http://mds.edugain.org/' feed and specify the IdP / SP entity ID, for example 'https://sandbox.orcid.org/saml2/sp/1'.
+In the top menu you can choose to import metadata and thus create a new metadata entry. When importing from an URL you could for example use 'http://mds.edugain.org/' feed and specify the IdP / SP entity ID, for example 'https://sandbox.orcid.org/saml2/sp/1'.
