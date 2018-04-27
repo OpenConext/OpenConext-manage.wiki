@@ -12,11 +12,11 @@ The first API is self-explaining and only interesting for Manage developers.
 
 ## READ API
 
-The read API is very simple. It has two endpoints: one for searching and one for retrieval of entire documents by 
+The read API is very simple. It has two endpoints: one for searching and one for retrieval of entire documents by
 primary key.
- 
+
 ### Search API
-You can specify which fields you want to fetch with the REQUESTED_ATTRIBUTES key and optionally which fields to 
+You can specify which fields you want to fetch with the REQUESTED_ATTRIBUTES key and optionally which fields to
 search. Example:
 
 ```
@@ -30,7 +30,7 @@ curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"metaDataFi
 ```
 The query will default AND the different inputs. To query with the logical OR operator you need to specify the optional LOGICAL_OPERATOR_IS_AND post parameter to `false`.
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"metaDataFields.contacts:0:contactType":"technical","metaDataFields.contacts:1:contactType":"technical","metaDataFields.contacts:2:contactType":"technical","REQUESTED_ATTRIBUTES":["metaDataFields.contacts:0:emailAddress", "metaDataFields.contacts:0:contactType","metaDataFields.contacts:1:emailAddress", "metaDataFields.contacts:1:contactType","metaDataFields.contacts:2:emailAddress", "metaDataFields.contacts:2:contactType"],"LOGICAL_OPERATOR_IS_AND": false }' 'http://localhost:8080/manage/api/internal/search/saml20_sp' | python -m json.tool
+curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"metaDataFields.contacts:0:contactType":"technical","metaDataFields.contacts:1:contactType":"technical","metaDataFields.contacts:2:contactType":"technical","REQUESTED_ATTRIBUTES":["metaDataFields.contacts:0:emailAddress", "metaDataFields.contacts:0:contactType","metaDataFields.contacts:1:emailAddress", "metaDataFields.contacts:1:contactType","metaDataFields.contacts:2:emailAddress", "metaDataFields.contacts:2:contactType"],"LOGICAL_OPERATOR_IS_AND": false }' 'http://localhost:8080/manage/api/internal/search/saml20_sp' | jq .
 ```
 Wildcards like `.*shib.*` are translated to a regular expression search. Specify booleans with 0 or 1 and leave the value empty for a does `not exists` query. The result will always - depending on the type of Metadata specified as a path variable - return some defaults fields. For SP / IdP Metadata the default fields are:
 
@@ -91,7 +91,7 @@ And will return the following JSON:
 ```
 If you omit the `REQUESTED_ATTRIBUTES` and add the parameter `ALL_ATTRIBUTES` with the value `true` all the fields will be returned. Example:
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true}' 'http://localhost:8080/manage/api/internal/search/saml20_sp' | python -m json.tool 
+curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true}' 'http://localhost:8080/manage/api/internal/search/saml20_sp' | jq .
 ```
 Will return (result shortened for readability):
 ```json
@@ -161,14 +161,14 @@ Will return (result shortened for readability):
 ```
 Another example to retrieve all single tenant templates:
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true}' 'https://manage.example.org/manage/api/internal/search/single_tenant_template' | python -m json.tool
+curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true}' 'https://manage.example.org/manage/api/internal/search/single_tenant_template' | jq .
 ```
 Or to retrieve a single / complete IDP by entityId:
 ```
- curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true, "entityid":"http://mock-idp"}' 'https://manage.example.org/manage/api/internal/search/saml20_idp' | python -m json.tool
+ curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true, "entityid":"http://mock-idp"}' 'https://manage.example.org/manage/api/internal/search/saml20_idp' | jq .
 ```
 ### Document retrieval API
-In order to use this API call you need to know the primary key of the MetaData which is returned in the Search API. 
+In order to use this API call you need to know the primary key of the MetaData which is returned in the Search API.
 You can not store the primary key in your own database as it might change (as we re-migrate the data).
 
 ```
@@ -176,9 +176,9 @@ curl -u sp-portal:secret -H 'Content-Type: application/json' 'http://localhost:8
 ```
 
 ## WRITE API
-There are basically two Write API's. One is based on a merge principle and one is based on a you-provide-everything 
+There are basically two Write API's. One is based on a merge principle and one is based on a you-provide-everything
 principle.
- 
+
 ### MERGE WRITE
 You specify the exact path of the values and the actually new values of the fields you want to update.
 The following example adds an IdP to the array of allowedEntities of the specified SP, sets the top-level attribute `allowedall` to `false` and finally updates or adds the metadata field `description:en`. Note that the id of the Metadata you want to update must already be retrieved by a search query:
@@ -255,8 +255,8 @@ The entire updated document is sent back in response to the update:
 If an invalid request results in errors because of schema validations then a `BAD_REQUEST` is returned with the validation errors. The invalid request - invalid enum for NameIDFormat -:
 
 ```
-curl -H 'Content-Type: application/json' -u sp-portal:secret  -X PUT \ 
--d '{"id": "fa4fd71d-b9d1-4da7-95c2-3be6bbeaf1f0","type": "saml20_sp","pathUpdates": {"metaDataFields.NameIDFormats:0": "bogus"}}' \ 
+curl -H 'Content-Type: application/json' -u sp-portal:secret  -X PUT \
+-d '{"id": "fa4fd71d-b9d1-4da7-95c2-3be6bbeaf1f0","type": "saml20_sp","pathUpdates": {"metaDataFields.NameIDFormats:0": "bogus"}}' \
 'http://localhost:8080/manage/api/internal/metadata'
 ```
 And the result:
@@ -280,7 +280,7 @@ curl -H 'Content-Type: application/json' -u sp-portal:secret \
 'http://localhost:8080/manage/api/internal/metadata'
 ```
 
-With the provide-everything WRITE API you can also change the document by a PUT of the entire valid MetaData to the 
+With the provide-everything WRITE API you can also change the document by a PUT of the entire valid MetaData to the
 server. It is required that you have all the data and thus it is required you fetched the MetaData by its primary key
  and not using the Search API:
 
@@ -292,14 +292,14 @@ curl -H 'Content-Type: application/json' -u sp-portal:secret \
 ```
 
 ### Validation
-There is also a Validate endpoint which can be used to validate metadata before actually saving the metadata: 
+There is also a Validate endpoint which can be used to validate metadata before actually saving the metadata:
 ```
 curl -H 'Content-Type: application/json' -u sp-portal:secret  -X POST \
  -d '{"type":"saml20_sp","data":{"entityid":"Duis ad do 2","state":"testaccepted","allowedall":true,"metaDataFields":{"name:en":"Test","AssertionConsumerService:0:Binding":"bogus","AssertionConsumerService:0:Location":"https://acs"}}}' \ 'http://localhost:8080/manage/api/internal/validate/metadata'
 ```
 Note that you need to handle bad requests, because that is the result if there are validation exceptions
 ```
-HTTP/1.1 400 
+HTTP/1.1 400
 {
 	"timestamp": 1506676418561,
 	"status": 400,
@@ -311,36 +311,41 @@ HTTP/1.1 400
 }
 ```
 ## Push new metadata to EB
-After updating the MetaData the changes need to be pushed by Manage to EB. There is a endpoint to initiate the push. 
+After updating the MetaData the changes need to be pushed by Manage to EB. There is a endpoint to initiate the push.
 The configured API client will need the PUSH scope in order to perform the PUSH.
 
 ```
 curl -u sp-portal:secret -H 'Content-Type: application/json' 'http://localhost:8080/manage/api/internal/push'
-``` 
+```
 
 ## Stats API
 The Stats API has dedicated endpoints to retrieve consolidated metadata.
 
 All SP's / IdP's and Revisions sorted on eid / revision.number and without any where clause:
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/revisions' | python -m json.tool 
+curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/revisions' | jq .
 ```
 Respectively all unique SP's / IdP's and Revisions sorted on eid / revision.number. A provider is considered unique based on the `entityId`, `coin:instutiontion_id` and `state` (prod or acc).
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/uniques/saml20_sp' | python -m json.tool
-curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/uniques/saml20_idp' | python -m json.tool
+curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/uniques/saml20_sp' | jq .
+curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/uniques/saml20_idp' | jq .
 ```  
 All unique and allowed SP / IdP connections based on the unique list retrieved on the previous query and filtered further on the `allowedall` and `allowedEntities` attributes.
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/connections' | python -m json.tool 
+curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/connections' | jq .
+```
+The `connections` endpoint takes a default `from` query parameter to filter on the date. The default
+is today and the format is yyyy-MM-dd.
+```
+curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/connections?from=2017-08-31' | jq .
 ```
 All SP's / IdPs and Revisions that can not be connected to:
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/none_allowed' | python -m json.tool
+curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/none_allowed' | jq .
 ```
 All SP's / IdPs and Revisions that can not be connected to - this list MUST be empty:
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/new_providers' | python -m json.tool
+curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/new_providers' | jq .
 ```
 
 
