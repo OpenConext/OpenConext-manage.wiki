@@ -89,6 +89,9 @@ And will return the following JSON:
 	}
 }]
 ```
+You can also use a list as the search value and this gets converted to a
+query where the key is in the provided list of values.
+
 If you omit the `REQUESTED_ATTRIBUTES` and add the parameter `ALL_ATTRIBUTES` with the value `true` all the fields will be returned. Example:
 ```
 curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true}' 'http://localhost:8080/manage/api/internal/search/saml20_sp' | jq .
