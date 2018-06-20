@@ -187,7 +187,7 @@ You specify the exact path of the values and the actually new values of the fiel
 The following example adds an IdP to the array of allowedEntities of the specified SP, sets the top-level attribute `allowedall` to `false` and finally updates or adds the metadata field `description:en`. Note that the id of the Metadata you want to update must already be retrieved by a search query:
 ```
 curl -H 'Content-Type: application/json' -u sp-portal:secret \
--X PUT -d '{"id": "bac56ecd-29aa-449f-81ff-109cff1f90c4", "type": "saml20_sp","pathUpdates": { "allowedall": false, "allowedEntities": [{ "name": "https://allow-me" }], "metaDataFields.description:en": "New description" }}' \
+-X PUT -d '{"id": "bac56ecd-29aa-449f-81ff-109cff1f90c4", "type": "saml20_sp", "pathUpdates": { "allowedall": false, "allowedEntities": [{ "name": "https://allow-me" }], "metaDataFields.description:en": "New description", "revisionnote":"setting allowedEntities to allow-me, updating description" }}' \
 'http://localhost:8080/manage/api/internal/merge'
 ```
 The entire updated document is sent back in response to the update:
@@ -215,7 +215,7 @@ The entire updated document is sent back in response to the update:
 		"user": "urn:collab:person:example.com:admin",
 		"created": "2015-12-16T17:11:17+01:00",
 		"ip": "145.100.191.122",
-		"revisionnote": "No revision note",
+		"revisionnote": "setting allowedEntities to allow-me, updating description",
 		"active": true,
 		"arp": {
 			"attributes": {},
