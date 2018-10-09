@@ -1,8 +1,8 @@
 # SP portal API
 
-SP Portal is the first READ/ WRITE internal client of the Manage API. It needed custom endpoints to optimize re-use 
+SP Portal is the first READ/ WRITE internal client of the Manage API. It needed custom endpoints to optimize re-use
 and UI-friendly flows.
- 
+
 ## Create new SP
 
 Posting XML metadata of a SP with the credentials - basic auth - to the endpoint `/manage/api/internal/new-sp` wrapped
@@ -42,7 +42,7 @@ are deductible by parsing the `validations` field:
 
 ## Update existing SP
 
-To update an existing SP one will need the internal ID and current version which are returned when a SP is created. If the user is a new session then the 
+To update an existing SP one will need the internal ID and current version which are returned when a SP is created. If the user is a new session then the
 internal ID of the `saml20_sp` MetaData must be retrieved using the search API:
 ```
 curl -H 'Content-Type: application/json' -u sp-portal:secret  -X POST -d '{"entityid":"${ENTITY_ID}"}' 'http://localhost:8080/manage/api/internal/search/saml20_sp'
@@ -64,11 +64,16 @@ which will return one entry (if any) containing the ID and version of the SP.
 ```
 Using the ID of the MetaData the MetaData XML can be retrieved using the endpoint `http://localhost:8080/manage/api/internal/sp-metadata/{id}`.
 
-To update a SP you have several options, but for the SP-portal the easiest option is to PUT the changed metadata wrapped in JSON with the element xml 
-(analogue to the create SP call) to `http://localhost:8080/manage/api/internal/update-sp/`. 
+To update a SP you have several options, but for the SP-portal the easiest option is to PUT the changed metadata wrapped in JSON with the element xml
+(analogue to the create SP call) to `http://localhost:8080/manage/api/internal/update-sp/`.
 
 The 3 possible results are exactly the same as the POST to `/manage/api/internal/new-sp`.
 
- 
+## Delete existing SP
 
+To delete an Existing SP the following JSON can be send to the DELETE endpoint:
 
+```
+curl -u sp-portal:secret  -X DELETE "http://localhost:8080/manage/api/internal/saml20_sp/{id}"
+```
+The path variable id must be a valid GUI id fetched priorly by the search API.
