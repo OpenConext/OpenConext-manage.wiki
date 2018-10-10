@@ -71,9 +71,9 @@ The 3 possible results are exactly the same as the POST to `/manage/api/internal
 
 ## Delete existing SP
 
-To delete an Existing SP the following JSON can be send to the DELETE endpoint:
+To delete an Existing SP the following endpoint can be used:
 
 ```
-curl -u sp-portal:secret  -X DELETE "http://localhost:8080/manage/api/internal/saml20_sp/{id}"
+curl -u sp-portal:secret -X DELETE "http://localhost:8080/manage/api/internal/saml20_sp/{id}"
 ```
 The path variable id must be a valid GUI id fetched priorly by the search API.
