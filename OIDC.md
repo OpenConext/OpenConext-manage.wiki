@@ -28,7 +28,7 @@ Post regular MetaData to the `/manage/api/internal/metadata` endpoint with addit
 }
 ```
 Note that the `"coin:oidc_client": "1"` MUST be present in the `metaDataFields`. The ACS location and binding is not required for an OIDC client. The attributes
-`clientSecret`, `redirectUris` and `grantType` are required. The values for `grantType` are `authorization_code` or `imoplicit`.
+`clientSecret`, `redirectUris` and `grantType` are required. The values for `grantType` are `authorization_code` or `implicit`.
 
 When the OIDC is retrieved afterwards using a GET: 
 ```
