@@ -123,4 +123,4 @@ To delete an existing OIDC client use the regular DELETE endpoint:
 ```
 curl -u sp-portal:secret  -X DELETE "http://localhost:8080/manage/api/internal/saml20_sp/{id}"
 ```
-The path variable id must be a valid GUI id fetched prior`ly by the search API.
+The path variable id must be a valid GUI id fetched priorly by the search API.
