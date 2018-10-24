@@ -116,6 +116,7 @@ Put regular MetaData to the `/manage/api/internal/metadata` endpoint with additi
   }
 }
 ```
+if the `clientSecret` is null or absent then the secret will not be updated. If the `clientSecret` is present then the `clientSecret` is updated. The PUT `/manage/api/internal/metadata` endpoint can thus be used to reset secrets.
 ## Delete existing OIDC
 
 To delete an existing OIDC client use the regular DELETE endpoint:
