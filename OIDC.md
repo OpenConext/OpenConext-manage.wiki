@@ -74,7 +74,12 @@ the OIDC information is included:
 }
 ```
 
-## Update existing OIDC client
+## Update existing OIDC client 
+
+There are two ways to update an ServiceProvider which is marked as an OIDC client: 
+one based on a merge principle and the other is based on a you-provide-everything principle.
+
+### PROVIDE-EVERYTHING WRITE
 
 Put regular MetaData to the `/manage/api/internal/metadata` endpoint with additional OIDC information
 
@@ -117,6 +122,42 @@ Put regular MetaData to the `/manage/api/internal/metadata` endpoint with additi
 }
 ```
 if the `clientSecret` is null or absent then the secret will not be updated. If the `clientSecret` is present then the `clientSecret` is updated. The PUT `/manage/api/internal/metadata` endpoint can thus be used to reset secrets.
+
+### MERGE-WRITE
+
+You specify the exact path of the values and the actually new values of the fields you want to update and include the entire `oidcClient` information in a
+`externalReferenceData` JSON object. The `pathUpdates` only need to contain new / changed values, but the `oidcClient` object needs to be the
+entire `oidcClient` object to retrieved using the search by ID.
+
+The following JSON can be posted to `http://localhost:8080/manage/api/internal/merge` to merge the metaData and update the OIDC client.
+
+```json
+{
+	"id": "a24a2ccc-caf7-4348-8710-de7dada5ca63",
+	"version": 8,
+	"type": "saml20_sp",
+	"pathUpdates": {
+		"metaDataFields.name:en": "New SP OIDC test name",
+		"revisionnote": "some revisionnote"
+	},
+	"externalReferenceData" : {
+		"oidcClient": {
+            "clientId": "http@//test-oidc-client",
+            "clientSecret": "very-secret",
+            "redirectUris": [
+              "http://redirect-success"
+            ],
+            "grantType": "authorization_code",
+            "scope": [
+              "openid", "email"
+            ]
+	  }
+	}
+}
+```
+Note that the id and version of the Metadata you want to update must already be retrieved by a search query.
+If the `clientSecret` is null or absent then the secret will not be updated. If the `clientSecret` is present then the `clientSecret` is updated. The PUT `/manage/api/internal/merge` endpoint can thus be used to reset secrets.
+
 ## Delete existing OIDC
 
 To delete an existing OIDC client use the regular DELETE endpoint:
