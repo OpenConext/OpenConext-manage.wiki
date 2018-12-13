@@ -137,21 +137,21 @@ The following JSON can be posted to `http://localhost:8080/manage/api/internal/m
 	"version": 8,
 	"type": "saml20_sp",
 	"pathUpdates": {
-		"metaDataFields.name:en": "New SP OIDC test name",
-		"revisionnote": "some revisionnote"
+	    "metaDataFields.name:en": "New SP OIDC test name",
+	    "revisionnote": "some revisionnote"
 	},
 	"externalReferenceData" : {
-		"oidcClient": {
-            "clientId": "http@//test-oidc-client",
-            "clientSecret": "very-secret",
-            "redirectUris": [
-              "http://redirect-success"
-            ],
-            "grantType": "authorization_code",
-            "scope": [
-              "openid", "email"
-            ]
-	  }
+	    "oidcClient": {
+                "clientId": "http@//test-oidc-client",
+                "clientSecret": "very-secret",
+                "redirectUris": [
+                   "http://redirect-success"
+                ],
+                "grantType": "authorization_code",
+                "scope": [
+                    "openid
+                ]
+	    }
 	}
 }
 ```
