@@ -321,36 +321,13 @@ The configured API client will need the PUSH scope in order to perform the PUSH.
 curl -u sp-portal:secret -H 'Content-Type: application/json' 'http://localhost:8080/manage/api/internal/push'
 ```
 
-## Stats API
-The Stats API has dedicated endpoints to retrieve consolidated metadata.
+## Delete metaData key API
+The internal API has an endpoint to delete a metaData key from all entities with that key in the metaDataFields attribute.
 
-All SP's / IdP's and Revisions sorted on eid / revision.number and without any where clause:
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/revisions' | jq .
+curl -u sp-portal:secret -X PUT -H "Content-Type: application/json" -d '{"type":"saml20_sp","metaDataKey":"description:nl"}' "http://localhost:8080/manage/api/internal/delete-metadata-key" | jq .
 ```
-Respectively all unique SP's / IdP's and Revisions sorted on eid / revision.number. A provider is considered unique based on the `entityId`, `coin:instutiontion_id` and `state` (prod or acc).
-```
-curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/uniques/saml20_sp' | jq .
-curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/uniques/saml20_idp' | jq .
-```  
-All unique and allowed SP / IdP connections based on the unique list retrieved on the previous query and filtered further on the `allowedall` and `allowedEntities` attributes.
-```
-curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/connections' | jq .
-```
-The `connections` endpoint takes a default `from` query parameter to filter on the date. The default
-is today and the format is yyyy-MM-dd.
-```
-curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/connections?from=2017-08-31' | jq .
-```
-All SP's / IdPs and Revisions that can not be connected to:
-```
-curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/none_allowed' | jq .
-```
-All SP's / IdPs and Revisions that can not be connected to - this list MUST be empty:
-```
-curl -H 'Content-Type: application/json' -u pdp:secret 'http://localhost:8080/manage/api/internal/stats/new_providers' | jq .
-```
-
+The return value is an array with all entity Ids that are updated. For each updated metaData a revision is created to preserve the history. 
 
 ## Ansible authentication & authorization configuration
 In the Manage application configuration you specify - or override using ansible - the location of the Manage api user configuration. This YML file contains all the internal API users, passwords and scopes. Example:
