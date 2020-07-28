@@ -4,7 +4,7 @@ Manage has three API's:
 
 * Client API for the Manage JavaScript GUI application which is secured using federative authentication (using shibboleth)
 * Internal Metadata READ / WRITE API for other applications secured by basic authentication and scopes (using ansible)
-* Internal Stats READ API for the statistics application secured by basic authentication (using ansible)
+* Internal Stats READ API for the statistics application secured by basic authentication (using ansible
 
 ## Client API
 
@@ -313,6 +313,15 @@ HTTP/1.1 400
 	"validations": "#/metaDataFields/AssertionConsumerService:0:Binding: bogus is not a valid enum value"
 }
 ```
+
+### Delete an entity
+
+The delete entity endpoint can be called at `/manage/api/internal/metadata/<type>/<id>` with the DELETE method:
+```
+curl -u user:example -X DELETE http://localhost:8080/manage/api/internal/metadata/saml20_sp/fa4fd71d-b9d1-4da7-95c2-3be6bbeaf1f0
+```
+
+
 ## Push new metadata to EB
 After updating the MetaData the changes need to be pushed by Manage to EB. There is a endpoint to initiate the push.
 The configured API client will need the PUSH scope in order to perform the PUSH.
