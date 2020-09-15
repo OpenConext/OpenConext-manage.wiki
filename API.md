@@ -4,7 +4,7 @@ Manage has three API's:
 
 * Client API for the Manage JavaScript GUI application which is secured using federative authentication (using shibboleth)
 * Internal Metadata READ / WRITE API for other applications secured by basic authentication and scopes (using ansible)
-* Internal Stats READ API for the statistics application secured by basic authentication (using ansible
+* Recent activity secured by basic authentication (using ansible)
 
 ## Client API
 
@@ -337,6 +337,66 @@ The internal API has an endpoint to delete a metaData key from all entities with
 curl -u sp-portal:secret -X PUT -H "Content-Type: application/json" -d '{"type":"saml20_sp","metaDataKey":"description:nl"}' "http://localhost:8080/manage/api/internal/delete-metadata-key" | jq .
 ```
 The return value is an array with all entity Ids that are updated. For each updated metaData a revision is created to preserve the history. 
+
+
+
+## Recent activity
+The internal API has an endpoint to retrieve the recently updated MetaData.
+```
+curl -H 'Content-Type: application/json' -u sysadmin:secret  -X POST -d \
+'{"types":["saml20_idp","saml20_sp","oidc10_rp","single_tenant_template"], "limit": 25}' \
+'http://localhost:8080/manage/api/internal/recent-activity'
+```
+Will return the following information sorted by `revision.created`:
+```
+[
+  {
+    "id": "d8865016-8719-44cb-989d-d301def43084",
+    "version": null,
+    "type": "saml20_sp",
+    "revision": {
+      "number": 0,
+      "created": "2020-09-14T14:09:26.307Z",
+      "parentId": null,
+      "updatedBy": "edugain-import",
+      "terminated": null
+    },
+    "data": {
+      "entityid": "https://www.edu-zone.eu/wayf/module.php/saml/sp/metadata.php/default-sp",
+      "state": "prodaccepted",
+      "metaDataFields": {
+        "name:en": "EduZone - All your clouds under one umbrella"
+      },
+      "revisionnote": "edugain-import"
+    }
+  },
+  {
+    "id": "a6d4d901-8606-4a4d-8f6f-6ef131be9df6",
+    "version": null,
+    "type": "saml20_sp",
+    "revision": {
+      "number": 0,
+      "created": "2020-09-14T14:09:26.300Z",
+      "parentId": null,
+      "updatedBy": "edugain-import",
+      "terminated": null
+    },
+    "data": {
+      "entityid": "https://monitor.eduroam.org/sp/module.php/saml/sp/metadata.php/default-sp",
+      "state": "prodaccepted",
+      "metaDataFields": {
+        "name:en": "eduroam supporting services"
+      },
+      "revisionnote": "edugain-import"
+    }
+  }
+]
+```
+The default for `types` is `["saml20_idp","saml20_sp","oidc10_rp"]` and the default for `limit` is `25` and the maximum value for `limit` is `100`. To use the defaults you can omit the request body:
+```
+curl -H 'Content-Type: application/json' -u sysadmin:secret  -X POST \
+'http://localhost:8080/manage/api/internal/recent-activity'
+```
 
 ## Ansible authentication & authorization configuration
 In the Manage application configuration you specify - or override using ansible - the location of the Manage api user configuration. This YML file contains all the internal API users, passwords and scopes. Example:
