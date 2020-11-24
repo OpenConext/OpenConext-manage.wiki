@@ -170,6 +170,10 @@ Or to retrieve a single / complete IDP by entityId:
 ```
  curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true, "entityid":"http://mock-idp"}' 'https://manage.example.org/manage/api/internal/search/saml20_idp' | jq .
 ```
+
+Add the URL parameter `nested=1` to the search api request to instead of (e.g.) `"displayName:nl": "aap"` receive `"displayName": {"nl": "aap"}`.
+
+
 ### Document retrieval API
 In order to use this API call you need to know the primary key of the MetaData which is returned in the Search API.
 You can not store the primary key in your own database as it might change (as we re-migrate the data).
