@@ -122,7 +122,6 @@ Will return (result shortened for readability):
                 },
                 "enabled": true
             },
-            "created": "2016-01-28T15:22:02+01:00",
             "eid": 54,
             "entityid": "http://example.openconext.org/authentication/metadata",
             "id": 348,
@@ -173,6 +172,15 @@ Or to retrieve a single / complete IDP by entityId:
 
 Add the URL parameter `nested=1` to the search api request to instead of (e.g.) `"displayName:nl": "aap"` receive `"displayName": {"nl": "aap"}`.
 
+### Revisions
+
+Given an entityID you can fetch the revisions for that entity:
+
+```
+curl -H 'Content-Type: application/json' -u yyy:xxx  -X POST -d '{"entityid":"https://www.example.edu/wayf/module.php/saml/sp/metadata.php/default-sp"}' 'http://localhost:8080/manage/api/internal/search/saml20_sp_revision'
+```
+
+(The call implicitly only searches the data dict, so you can only specify fields in that dict.)
 
 ### Document retrieval API
 In order to use this API call you need to know the primary key of the MetaData which is returned in the Search API.
