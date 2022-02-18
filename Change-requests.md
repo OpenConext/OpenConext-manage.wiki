@@ -1,12 +1,14 @@
 # Change requests
-## Create change request
 In order to request changes there there are new endpoints to create, query or rejects change requests.
+## Create change request
+Create a change request with a POST containing path-updates similar to the merge endpoint. The structure is flattened metaData, but can also top-level data attributes like entityid or allowedall.
 ```
 POST: /manage/api/internal/change-requests
 {
   "metaDataId" : "1",
   "type" : "saml20_sp",
   "pathUpdates" : {
+    "allowedall": true,
     "metaDataFields.description:en" : "New description",
     "metaDataFields.name:nl" : "Nieuwe naam"
   },
