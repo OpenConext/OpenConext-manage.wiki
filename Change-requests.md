@@ -56,3 +56,5 @@ PUT: /manage/api/internal/change-requests/reject
    "type": "saml20_sp"
 }
 ```
+## Accept
+Accepting a change request is not possible with this API. Change requests can only be accepted in the Manage GUI.
