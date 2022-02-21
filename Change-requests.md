@@ -14,10 +14,11 @@ POST: /manage/api/internal/change-requests
   },
   "auditData" : {
     "user" : "jdoe"
-  }
+  },
+  "note": "Optional note describing the reason for this change"
 }
 ```
-The `auditData` part is required, but the value can be either urn, name, email etc. 
+The `auditData` part is required, but the value can be either urn, name, email etc. The `note` is optional, but recommended.
 ## Get all outstanding change requests
 To retrieve all outstanding change requests for an entity you must specify the ID of the entity and the type of the entity as path parameters:
 ```
@@ -36,6 +37,7 @@ GET: /manage/api/internal/change-requests/saml20_sp/1
     "userName" : "sp-portal",
     "apiUser" : true
   },
+  "note": "Optional note describing the reason for this change"
   "created" : "2022-02-18T12:25:46.032Z",
   "metaDataSummary" : {
     "organizationName" : "Organization name en",
