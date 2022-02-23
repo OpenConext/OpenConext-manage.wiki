@@ -18,7 +18,7 @@ POST: /manage/api/internal/change-requests
   "note": "Optional note describing the reason for this change"
 }
 ```
-The `auditData` part is required, but the value can be either urn, name, email etc. The `note` is optional, but recommended.
+The `auditData` part is required, but the value can be either urn, name, email etc. The `note` is optional, but recommended. If the value of a property in the `pathUpdates` dictionary is `null` then it will be removed.
 ## Get all outstanding change requests
 To retrieve all outstanding change requests for an entity you must specify the ID of the entity and the type of the entity as path parameters:
 ```
