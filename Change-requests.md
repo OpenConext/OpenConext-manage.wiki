@@ -42,6 +42,30 @@ POST: /manage/api/internal/change-requests
 ```
 The change request created with an incrementalChange will add or remove the specified entity from the metadata. It can be used on all metadata collections under the main data root (e.g. `allowedResourceServers`, `allowedEntities`, `stepupEntities`, `mfaEntities` and `disableConsent`)
 
+The `pathUpdates` value for the specified collection (e.g. `allowedEntities`) can also be a list of entities, which will all be added or removed.
+```
+{
+  "metaDataId": "1",
+  "type": "saml20_sp",
+  "incrementalChange": true,
+  "pathUpdateType": "ADDITION",
+  "pathUpdates": {
+    "allowedEntities": [
+      {
+        "name": "http://mock-idp"
+      },
+      {
+        "name": "http://idp-real"
+      }
+    ]
+  },
+  "auditData": {
+    "user": "jdoe"
+  },
+  "note": "Optional note describing the reason for this change"
+}
+```
+
 ## Get all outstanding change requests
 To retrieve all outstanding change requests for an entity you must specify the ID of the entity and the type of the entity as path parameters:
 ```
