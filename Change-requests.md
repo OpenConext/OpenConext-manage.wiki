@@ -1,7 +1,7 @@
 # Change requests
 In order to request changes there there are new endpoints to create, query or rejects change requests.
 ## Create change request
-Create a change request with a POST containing path-updates similar to the merge endpoint. The structure is flattened metaData, but can also top-level data attributes like entityid or allowedall.
+Create a change request with a POST containing path-updates similar to the merge endpoint. The structure is flattened metaData, but can also contain top-level data attributes like entityid or allowedall.
 ```
 POST: /manage/api/internal/change-requests
 {
@@ -19,6 +19,29 @@ POST: /manage/api/internal/change-requests
 }
 ```
 The `auditData` part is required, but the value can be either urn, name, email etc. The `note` is optional, but recommended. If the value of a property in the `pathUpdates` dictionary is `null` then it will be removed.
+
+### Incremental changes
+When updating the allowed entities it is preferable to create a change request which just adds / removes one of the entries. To achieve this you can make an `incrementalChange` change request. It is the same endpoint, but the change request is marked as `incrementalChange` and the update type (e.g. `ADDITION` of `REMOVAL`):
+```
+POST: /manage/api/internal/change-requests
+{
+  "metaDataId": "1",
+  "type": "saml20_sp",
+  "incrementalChange": true,
+  "pathUpdateType": "ADDITION",
+  "pathUpdates": {
+    "allowedEntities": {
+      "name": "http://mock-idp"
+    }
+  },
+  "auditData": {
+    "user": "jdoe"
+  },
+  "note": "Optional note describing the reason for this change"
+}
+```
+The change request created with an incrementalChange will add or remove the specified entity from the metadata. It can be used on all metadata collections under the main data root (e.g. `allowedResourceServers`, `allowedEntities`, `stepupEntities`, `mfaEntities` and `disableConsent`)
+
 ## Get all outstanding change requests
 To retrieve all outstanding change requests for an entity you must specify the ID of the entity and the type of the entity as path parameters:
 ```
