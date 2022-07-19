@@ -21,7 +21,7 @@ POST: /manage/api/internal/change-requests
 The `auditData` part is required, but the value can be either urn, name, email etc. The `note` is optional, but recommended. If the value of a property in the `pathUpdates` dictionary is `null` then it will be removed.
 
 ### Incremental changes
-When updating the allowed entities it is preferable to create a change request which just adds / removes one of the entries. To achieve this you can make an `incrementalChange` change request. It is the same endpoint, but the change request is marked as `incrementalChange` and the update type (e.g. `ADDITION` of `REMOVAL`):
+When updating the allowed entities it is preferable to create a change request which just adds / removes one of the entries. To achieve this you can make an `incrementalChange` change request. It is the same endpoint, but the change request is marked as `incrementalChange` and the update type (e.g. `ADDITION` of `REMOVAL`) must be specified:
 ```
 POST: /manage/api/internal/change-requests
 {
