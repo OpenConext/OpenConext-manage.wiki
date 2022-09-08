@@ -195,7 +195,7 @@ There are basically two Write API's. One is based on a merge principle and one i
 principle.
 
 ### MERGE WRITE
-You specify the exact path of the values and the actually new values of the fields you want to update.
+You specify the exact path of the values and the actually new values of the fields you want to update. If you want to delete a metaDataField then provide a `null` value.
 The following example adds an IdP to the array of allowedEntities of the specified SP, sets the top-level attribute `allowedall` to `false` and finally updates or adds the metadata field `description:en`. Note that the id of the Metadata you want to update must already be retrieved by a search query:
 ```
 curl -H 'Content-Type: application/json' -u sp-portal:secret \
@@ -286,6 +286,9 @@ And the result:
 	"validations": "#/metaDataFields/NameIDFormats:0: bogus is not a valid enum value"
 }
 ```
+**Warning**: In order to update `arp` attributes or make changes to the `allowedEntities` you will need to provide all the data 
++for those metadata parts.
+
 ### PROVIDE-EVERYTHING WRITE
 To create a new MetaData you can POST the entire document to the API:
 
