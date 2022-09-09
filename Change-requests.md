@@ -65,7 +65,31 @@ The `pathUpdates` value for the specified collection (e.g. `allowedEntities`) ca
   "note": "Optional note describing the reason for this change"
 }
 ```
-
+The incremental change requests also supports ARP removals or additions:
+```
+{
+  "metaDataId": "1",
+  "type": "saml20_sp",
+  "incrementalChange": true,
+  "pathUpdateType": "ADDITION",
+  "pathUpdates": {
+    "arp.attributes": {
+      "urn:mace:dir:attribute-def:eduPersonOrcid" : [
+        {
+          "value" : "*",
+          "source" : "idp",
+          "motivation" : ""
+        }
+      ]
+    }
+  },
+  "auditData": {
+    "user": "jdoe",
+    "notes": "notes"
+  },
+  "note": "note"
+}
+```
 ## Get all outstanding change requests
 To retrieve all outstanding change requests for an entity you must specify the ID of the entity and the type of the entity as path parameters:
 ```
