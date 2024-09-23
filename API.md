@@ -441,7 +441,7 @@ curl -H 'Content-Type: application/json' -u sysadmin:secret  -X POST \
 'http://localhost:8080/manage/api/internal/recent-activity'
 ```
 
-## Ansible authentication & authorization configuration
+## Authentication & authorization configuration
 In the Manage application configuration you specify - or override using ansible - the location of the Manage api user configuration. This YML file contains all the internal API users, passwords and scopes. Example:
 ```yaml
 apiUsers:
@@ -458,6 +458,22 @@ apiUsers:
   - {
       name: "sp-portal",
       password: "secret",
-      scopes: [READ, WRITE, PUSH]
+      scopes: [READ, WRITE_SP, PUSH]
     }
 ```
+The following scopes can be configured:
+
+| Scope              | Description                                                                 |
+|--------------------|-----------------------------------------------------------------------------|
+| ADMIN              | Standard scope for all GUI related endpoint (e.g. /manage/api/client/** endpoints) |
+| CHANGE_REQUEST_IDP | Allowed to create change requests for IdP                                   |
+| CHANGE_REQUEST_SP  | Allowed to create change requests for SP                                    |
+| POLICIES           | Allowed to create (excluding Identity Providers) and update all entities    |
+| PUSH               | Allowed to push changes to EB & OIDC-NG                                     |
+| READ               | Allowed to read entities                                                    |
+| SYSTEM             | Allowed everything including Attribute Manipulation                         |
+| TEST               | Only used internally                                                        |
+| WRITE_SP           | Allowed to CRU SP / RP / RS / SRAM                                          |
+| DELETE_SP          | Allowed to Delete SP / RP / RS                                              |
+| WRITE_IDP          | Allowed to CRUD IdP                                                         |
+    
