@@ -16,21 +16,34 @@ The read API is very simple. It has two endpoints: one for searching and one for
 primary key.
 
 ### Search API
+The search API is available at `http://<baseurl>/manage/api/internal/search/<entity_type>`.  `<entity_type>` can be one of the following:
+ - `saml20_idp`
+ - `saml20_sp`
+ - `oidc10_rp`
+ - `oauth20_rs`
+ - `single_tenant_template`
+ - `policy`
+ - `provisioning`
+
 You can specify which fields you want to fetch with the REQUESTED_ATTRIBUTES key and optionally which fields to
 search. Example:
 
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d \
-'{"metaDataFields.AssertionConsumerService:0:Location":".*","metaDataFields.coin:policy_enforcement_decision_required":"1","REQUESTED_ATTRIBUTES":["metaDataFields.AssertionConsumerService:0:Location","metaDataFields.coin:policy_enforcement_decision_required"]}' \
-'http://localhost:8080/manage/api/internal/search/saml20_sp'
+curl -u pdp:secret --json \
+  '{"metaDataFields.AssertionConsumerService:0:Location":".*","metaDataFields.coin:policy_enforcement_decision_required":"1","REQUESTED_ATTRIBUTES":["metaDataFields.AssertionConsumerService:0:Location","metaDataFields.coin:policy_enforcement_decision_required"]}' \
+  'http://localhost:8080/manage/api/internal/search/saml20_sp'
 ```
 Or against a deployed application on a test environment:
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"metaDataFields.AssertionConsumerService:0:Location":".*","REQUESTED_ATTRIBUTES":["entityid"]}' 'https://manage.example.org/manage/api/internal/search/saml20_sp'
+curl -u pdp:secret --json \
+  '{"metaDataFields.AssertionConsumerService:0:Location":".*","REQUESTED_ATTRIBUTES":["entityid"]}' \
+  'https://manage.example.org/manage/api/internal/search/saml20_sp'
 ```
 The query will default AND the different inputs. To query with the logical OR operator you need to specify the optional LOGICAL_OPERATOR_IS_AND post parameter to `false`.
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"metaDataFields.contacts:0:contactType":"technical","metaDataFields.contacts:1:contactType":"technical","metaDataFields.contacts:2:contactType":"technical","REQUESTED_ATTRIBUTES":["metaDataFields.contacts:0:emailAddress", "metaDataFields.contacts:0:contactType","metaDataFields.contacts:1:emailAddress", "metaDataFields.contacts:1:contactType","metaDataFields.contacts:2:emailAddress", "metaDataFields.contacts:2:contactType"],"LOGICAL_OPERATOR_IS_AND": false }' 'http://localhost:8080/manage/api/internal/search/saml20_sp' | jq .
+curl -u pdp:secret --json \
+  '{"metaDataFields.contacts:0:contactType":"technical","metaDataFields.contacts:1:contactType":"technical","metaDataFields.contacts:2:contactType":"technical","REQUESTED_ATTRIBUTES":["metaDataFields.contacts:0:emailAddress", "metaDataFields.contacts:0:contactType","metaDataFields.contacts:1:emailAddress", "metaDataFields.contacts:1:contactType","metaDataFields.contacts:2:emailAddress", "metaDataFields.contacts:2:contactType"],"LOGICAL_OPERATOR_IS_AND": false }' \
+  'http://localhost:8080/manage/api/internal/search/saml20_sp' | jq .
 ```
 Wildcards like `.*shib.*` are translated to a regular expression search. Specify booleans with 0 or 1 and leave the value empty for a does `not exists` query. The result will always - depending on the type of Metadata specified as a path variable - return some defaults fields. For SP / IdP Metadata the default fields are:
 
@@ -122,7 +135,7 @@ Example which selects entities that have any of a number of urls in their entity
 
 If you omit the `REQUESTED_ATTRIBUTES` and add the parameter `ALL_ATTRIBUTES` with the value `true` all the fields will be returned. Example:
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true}' 'http://localhost:8080/manage/api/internal/search/saml20_sp' | jq .
+curl -u pdp:secret --json '{"ALL_ATTRIBUTES":true}' 'http://localhost:8080/manage/api/internal/search/saml20_sp' | jq .
 ```
 Will return (result shortened for readability):
 ```json
@@ -191,11 +204,11 @@ Will return (result shortened for readability):
 ```
 Another example to retrieve all single tenant templates:
 ```
-curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true}' 'https://manage.example.org/manage/api/internal/search/single_tenant_template' | jq .
+curl -u pdp:secret --json '{"ALL_ATTRIBUTES":true}' 'https://manage.example.org/manage/api/internal/search/single_tenant_template' | jq .
 ```
 Or to retrieve a single / complete IDP by entityId:
 ```
- curl -H 'Content-Type: application/json' -u pdp:secret  -X POST -d '{"ALL_ATTRIBUTES":true, "entityid":"http://mock-idp"}' 'https://manage.example.org/manage/api/internal/search/saml20_idp' | jq .
+ curl -u pdp:secret --json '{"ALL_ATTRIBUTES":true, "entityid":"http://mock-idp"}' 'https://manage.example.org/manage/api/internal/search/saml20_idp' | jq .
 ```
 
 Add the URL parameter `nested=1` to the search api request to instead of (e.g.) `"displayName:nl": "aap"` receive `"displayName": {"nl": "aap"}`.
@@ -205,7 +218,7 @@ Add the URL parameter `nested=1` to the search api request to instead of (e.g.) 
 Given an entityID you can fetch the revisions for that entity:
 
 ```
-curl -H 'Content-Type: application/json' -u yyy:xxx  -X POST -d '{"entityid":"https://www.example.edu/wayf/module.php/saml/sp/metadata.php/default-sp"}' 'http://localhost:8080/manage/api/internal/search/saml20_sp_revision'
+curl -u yyy:xxx --json '{"entityid":"https://www.example.edu/wayf/module.php/saml/sp/metadata.php/default-sp"}' 'http://localhost:8080/manage/api/internal/search/saml20_sp_revision'
 ```
 
 (The call implicitly only searches the data dict, so you can only specify fields in that dict.)
