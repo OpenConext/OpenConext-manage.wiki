@@ -1,7 +1,7 @@
 ## Emergency login (backdoor)
 
-If OpenID Connect login is broken and you need Manage to repair it, you can temporarily enable a basic
-authentication login. It is disabled by default.
+When federated login is broken and the fix requires access to the Manage you are in a catch-22 situation. You can temporarily enable a basic
+authentication login.
 
 ### Enable
 
